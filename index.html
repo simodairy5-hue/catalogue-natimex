@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Catalogue REGAL & MAXWELL</title>
+<meta name="claude:search" content="Catalogue produits en ligne des marques REGAL et MAXWELL, en français et en arabe : électroménager classé par catégorie (froid, chauffe-eau, lavage, petit électroménager). On recherche un produit par référence ou par nom, on filtre par marque et par catégorie, on ouvre la fiche, on affiche l'affiche en plein écran et on copie la photo, la référence ou le lien. Bandeau bleu royal, onglets de catégories et grille de fiches produits.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Cairo:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fa,#0d1424);--card:light-dark(#fff,#16203a);--ink:light-dark(#14192a,#e8ecf6);--mute:light-dark(#5b6478,#9aa5bf);--line:light-dark(#dde2ec,#26304a);--blue:#024a9b;--blue2:light-dark(#024a9b,#7fb0ff);--chip:light-dark(#e6eef9,#14284a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+html[lang=ar] body{font-family:"Cairo","Hanken Grotesk",system-ui,sans-serif}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #ffb400;outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--card);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:16px;justify-content:space-between;padding-block:14px}
+.mark{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
+.mark i{width:10px;height:28px;border-radius:3px;background:var(--blue);display:block}
+.mark span{color:var(--mute);font-weight:500}
+.lang{display:flex;border:1px solid var(--line);border-radius:10px;padding:3px}
+.lang button{min-height:38px;min-width:58px;border:0;border-radius:8px;background:none;cursor:pointer;font-weight:600;font-size:14px;color:var(--mute)}
+.lang button[aria-pressed=true]{background:var(--blue);color:#fff}
+.hero{background:var(--blue);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:16px 40px;align-items:end;padding-block:34px 30px}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;margin:0 0 8px;font-weight:700}
+.sub{margin:0;color:#d3e2f7;font-size:15px}
+.search{position:relative}
+.search input{width:100%;height:52px;border-radius:12px;border:0;padding-inline:46px 16px;font-size:16px;background:#fff;color:#14192a;box-shadow:0 6px 20px rgb(0 0 0/.15)}
+.search svg{position:absolute;inset-inline-start:15px;top:15px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;padding-block:24px}}
+</style>
+<header>
+<div class="wrap top">
+<div class="mark"><i></i>REGAL <span>·</span> MAXWELL</div>
+<div class="lang" role="group" aria-label="Langue"><button data-l="fr" aria-pressed="true">FR</button><button data-l="ar" aria-pressed="false">عربي</button></div>
+</div>
+</header>
+<div class="hero">
+<div class="wrap">
+<div>
+<h1 id="h1">Catalogue produits</h1>
+<p class="sub"><span id="count">Chargement du catalogue…</span> <span id="upd"></span></p>
+</div>
+<div class="search">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5b6478" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+<input id="q" type="search" placeholder="Rechercher une référence ou un produit" aria-label="Rechercher" autocomplete="off">
+</div>
+</div>
+</div>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.rows{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;justify-content:space-between}
+#cats{display:flex;overflow-x:auto;scrollbar-width:none;gap:4px;flex:1 1 420px}
+#cats button{flex:none;min-height:52px;padding:0 14px;border:0;border-bottom:3px solid transparent;background:none;cursor:pointer;white-space:nowrap;color:var(--mute);font-weight:600}
+#cats button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--blue)}
+#brands{display:flex;gap:6px;padding:8px 0}
+#brands button{min-height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14px;font-weight:600;color:var(--mute)}
+#brands button[aria-pressed=true]{border-color:var(--blue2);color:var(--blue2);background:var(--chip)}
+.bar small{opacity:.65;margin-inline-start:6px;font-weight:500}
+</style>
+<nav class="bar" aria-label="Filtres">
+<div class="wrap rows">
+<div id="cats"></div>
+<div id="brands"></div>
+</div>
+</nav>
+
+<style>
+main{padding:8px 0 60px}
+section h2{font-size:22px;margin:30px 0 14px;display:flex;align-items:baseline;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+section h2 span{font-size:14px;color:var(--mute);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;text-align:start;padding:0;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:0 10px 28px rgb(15 31 61/.12);transform:translateY(-2px)}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:var(--chip)}
+.card .t{padding:12px 14px 14px;display:flex;flex-direction:column;gap:2px;flex:1}
+.card .b{font-size:12px;color:var(--mute);font-weight:600}
+.card .r{font-weight:700;font-size:16px}
+.card .n{color:var(--mute);line-height:1.35;font-size:14px}
+.card .k{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:13px;color:var(--blue2);font-weight:600}
+.tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:6px;background:var(--chip);color:var(--blue2);font-weight:600;margin-bottom:6px}
+.empty{padding:40px 0;color:var(--mute)}
+.card .r{font-size:18px}.card .n{font-size:15px}.card .k{font-size:14px}
+</style>
+<main class="wrap" id="list" aria-live="polite"></main>
+
+<style>
+dialog{border:0;padding:0;border-radius:16px;width:min(1180px,96vw);max-height:94vh;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgb(5 10 25/.6)}
+.sheet{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.pic{position:relative;background:#eef1f6;cursor:zoom-in}
+.pic img{width:100%;height:100%;max-height:94vh;object-fit:contain;display:block}
+.hint{position:absolute;bottom:10px;inset-inline-start:10px;background:rgb(0 0 0/.6);color:#fff;font-size:13px;padding:4px 10px;border-radius:999px;pointer-events:none}
+.info{padding:22px 24px 24px;overflow:auto}
+.info h3{font-size:28px;line-height:1.1;margin:4px 0 4px}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.specs div{background:var(--chip);border-radius:10px;padding:10px 12px}
+.specs b{display:block;font-size:18px;color:var(--blue2)}
+.specs span{font-size:14px;color:var(--mute)}
+.dims{font-weight:600}
+.note{color:var(--mute);margin-top:6px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.acts button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.acts .p{background:var(--blue);border-color:var(--blue);color:#fff}
+.x{position:absolute;top:10px;inset-inline-end:10px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgb(255 255 255/.92);color:#14192a;font-size:24px;cursor:pointer}
+.msg{color:var(--mute);font-size:14px;min-height:20px;margin-top:8px}
+@media(max-width:760px){.sheet{grid-template-columns:1fr}.pic img{height:auto}}
+#full{position:fixed;inset:0;z-index:50;background:#000;display:none;align-items:center;justify-content:center;cursor:zoom-out}
+#full.on{display:flex}
+#full img{max-width:100vw;max-height:100vh;width:auto;height:auto;object-fit:contain}
+#full span{position:absolute;top:14px;inset-inline-end:14px;color:#fff;background:rgb(255 255 255/.15);border-radius:999px;padding:6px 14px;font-size:14px}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);font-size:14px}
+</style>
+<dialog id="dlg" aria-label="Fiche produit"><div id="sheet"></div><div id="full" role="button" aria-label="Réduire"><img alt=""><span id="fullx"></span></div></dialog>
+<footer><div class="wrap" id="foot"></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ORDER=['Froid','Chauffe-eau','Lavage','Cuisson','Petit électroménager','Confort'];
+const CAT={ar:{'Froid':'التبريد','Chauffe-eau':'سخانات الماء','Lavage':'الغسيل','Cuisson':'الطهي','Petit électroménager':'الأجهزة المنزلية الصغيرة','Confort':'التكييف والتدفئة'}};
+const T={
+ fr:{title:'Catalogue produits',all:'Tous',allc:'Toutes',q:'Rechercher une référence ou un produit',upd:'mis à jour le',count:(n,c)=>`${n} produits · ${c} catégories ·`,prod:n=>n>1?'produits':'produit',none:q=>`Aucun produit ne correspond à « ${q} ».`,dims:'Dimensions :',cpimg:'Copier la photo',cpref:'Copier la référence',cplink:'Copier le lien du produit',okimg:'Photo copiée. Collez-la dans WhatsApp.',failimg:'Copie de la photo impossible ici. Appuyez longuement sur la photo en plein écran pour la copier ou l’enregistrer.',okref:'Référence copiée :',oklink:'Lien copié. Collez-le dans WhatsApp pour envoyer ce produit.',failcp:'Copie impossible ici :',zoom:'Appuyez pour agrandir',unzoom:'Appuyez pour réduire',close:'Fermer',foot:'Catalogue REGAL & MAXWELL. Les caractéristiques proviennent des étiquettes et fiches techniques des produits.',err:'Le catalogue n’a pas pu être chargé. Rechargez la page.',search:'Rechercher',locale:'fr-FR'},
+ ar:{title:'كتالوج المنتجات',all:'الكل',allc:'الكل',q:'ابحث عن مرجع أو منتج',upd:'آخر تحديث:',count:(n,c)=>`${n} منتجات · ${c} فئات ·`,prod:n=>n>1?'منتجات':'منتج',none:q=>`لا يوجد منتج يطابق «${q}».`,dims:'الأبعاد:',cpimg:'نسخ الصورة',cpref:'نسخ المرجع',cplink:'نسخ رابط المنتج',okimg:'تم نسخ الصورة. الصقها في واتساب.',failimg:'تعذر نسخ الصورة هنا. اضغط مطولاً على الصورة في وضع ملء الشاشة لنسخها أو حفظها.',okref:'تم نسخ المرجع:',oklink:'تم نسخ الرابط. الصقه في واتساب لإرسال هذا المنتج.',failcp:'تعذر النسخ هنا:',zoom:'اضغط للتكبير',unzoom:'اضغط للتصغير',close:'إغلاق',foot:'كتالوج REGAL و MAXWELL. المواصفات مأخوذة من ملصقات المنتجات وبطاقاتها التقنية.',err:'تعذر تحميل الكتالوج. أعد تحميل الصفحة.',search:'بحث',locale:'ar-MA'}
+};
+let P=[],brand='*',cat='*',q='',L='fr',cur=null;
+try{const s=JSON.parse(localStorage.getItem('cat-f')||'{}');brand=s.b||brand;cat=s.c||cat;L=s.l==='ar'?'ar':'fr'}catch(e){}
+const save=()=>{try{localStorage.setItem('cat-f',JSON.stringify({b:brand,c:cat,l:L}))}catch(e){}};
+const t=()=>T[L];
+const cn=c=>(CAT[L]&&CAT[L][c])||c;
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,'');
+const fmt=d=>new Date(d+'T12:00').toLocaleDateString(t().locale,{day:'numeric',month:'long',year:'numeric'});
+
+function chrome(){
+  document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+  $('#h1').textContent=t().title;$('#q').placeholder=t().q;$('#q').setAttribute('aria-label',t().search);$('#foot').textContent=t().foot;
+  if(P.length){$('#count').textContent=t().count(P.length,new Set(P.map(p=>p.cat)).size);$('#upd').textContent=t().upd+' '+fmt(P.map(p=>p.added).sort().pop())}
+}
+function chips(){
+  const bs=['*',...new Set(P.map(p=>p.brand))];
+  const pool=P.filter(p=>brand==='*'||p.brand===brand);
+  const cs=['*',...ORDER.filter(c=>pool.some(p=>p.cat===c)),...[...new Set(pool.map(p=>p.cat))].filter(c=>!ORDER.includes(c))];
+  if(!bs.includes(brand))brand='*';if(!cs.includes(cat))cat='*';
+  $('#brands').innerHTML=bs.map(b=>`<button aria-pressed="${b===brand}" data-b="${esc(b)}"><bdi>${esc(b==='*'?t().all:b)}</bdi><small>${b==='*'?P.length:P.filter(p=>p.brand===b).length}</small></button>`).join('');
+  $('#cats').innerHTML=cs.map(c=>`<button aria-pressed="${c===cat}" data-c="${esc(c)}"><bdi>${esc(c==='*'?t().allc:cn(c))}</bdi><small>${c==='*'?pool.length:pool.filter(p=>p.cat===c).length}</small></button>`).join('');
+}
+function card(p){
+  const k=p.specs.slice(0,3).map(s=>s[L][0]).join(' · ');
+  return `<button class="card" data-id="${esc(p.id)}"><img loading="lazy" src="img/${esc(p.id)}-s.jpg" alt="${esc(p.brand+' '+p.ref)}"><div class="t"><span class="b">${esc(p.brand)}</span><bdi class="r">${esc(p.ref)}</bdi><span class="n">${esc(p.name[L])}</span><span class="k">${esc(k)}</span></div></button>`;
+}
+function list(){
+  const nq=norm(q);
+  const F=P.filter(p=>(brand==='*'||p.brand===brand)&&(cat==='*'||p.cat===cat)&&(!nq||norm([p.ref,p.name.fr,p.name.ar,p.brand,p.cat,cn(p.cat),...p.specs.flatMap(s=>[...s.fr,...s.ar])].join(' ')).includes(nq)));
+  const groups=[...new Set([...ORDER,...F.map(p=>p.cat)])].filter(c=>F.some(p=>p.cat===c));
+  $('#list').innerHTML=F.length?groups.map(c=>{const g=F.filter(p=>p.cat===c);return `<section><h2>${esc(cn(c))} <span>${g.length} ${t().prod(g.length)}</span></h2><div class="grid">${g.map(card).join('')}</div></section>`}).join(''):`<p class="empty">${esc(t().none(q))}</p>`;
+}
+function render(){chrome();chips();list();if(cur&&$('#dlg').open)sheet(cur);save()}
+
+function sheet(id){
+  const p=P.find(x=>x.id===id);if(!p)return false;cur=id;
+  $('#sheet').innerHTML=`<button class="x" id="close" aria-label="${t().close}">×</button><div class="sheet"><div class="pic" id="pic" role="button" aria-label="${t().zoom}"><img src="img/${esc(p.id)}.jpg" alt="${esc(p.brand+' '+p.ref)}"><span class="hint">${t().zoom}</span></div><div class="info"><span class="tag">${esc(p.brand)} · ${esc(cn(p.cat))}</span><h3 dir="ltr" style="text-align:start">${esc(p.ref)}</h3><div>${esc(p.name[L])}</div><div class="specs">${p.specs.map(s=>`<div><b>${esc(s[L][0])}</b><span>${esc(s[L][1])}</span></div>`).join('')}</div>${p.dims?`<div class="dims">${t().dims} ${esc(p.dims[L])}</div>`:''}${p.note?`<div class="note">${esc(p.note[L])}</div>`:''}<div class="acts"><button class="p" id="cpimg">${t().cpimg}</button><button id="cpref">${t().cpref}</button><button id="cplink">${t().cplink}</button></div><div class="msg" id="msg"></div></div></div>`;
+  const say=m=>$('#msg').textContent=m;
+  const copy=(txt,ok)=>navigator.clipboard.writeText(txt).then(()=>say(ok),()=>say(t().failcp+' '+txt));
+  $('#close').onclick=()=>$('#dlg').close();
+  $('#pic').onclick=()=>{const f=$('#full');f.querySelector('img').src=`img/${p.id}.jpg`;$('#fullx').textContent=t().unzoom;f.classList.add('on')};
+  $('#cpref').onclick=()=>copy(p.ref,t().okref+' '+p.ref);
+  $('#cplink').onclick=()=>copy(location.href.split('#')[0]+'#'+id,t().oklink);
+  $('#cpimg').onclick=()=>{
+    try{
+      const png=fetch(`img/${p.id}.jpg`).then(r=>r.blob()).then(createImageBitmap).then(bm=>{const c=document.createElement('canvas');c.width=bm.width;c.height=bm.height;c.getContext('2d').drawImage(bm,0,0);return new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(),'image/png'))});
+      navigator.clipboard.write([new ClipboardItem({'image/png':png})]).then(()=>say(t().okimg),()=>say(t().failimg));
+    }catch(e){say(t().failimg)}
+  };
+  return true;
+}
+function open(id){
+  if(!sheet(id))return;
+  const d=$('#dlg');if(!d.open)d.showModal();
+  if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
+}
+$('#full').addEventListener('click',()=>$('#full').classList.remove('on'));
+$('#dlg').addEventListener('close',()=>{$('#full').classList.remove('on');cur=null;if(location.hash)history.replaceState(null,'',location.pathname+location.search)});
+$('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')e.target.close()});
+$('#dlg').addEventListener('cancel',e=>{if($('#full').classList.contains('on')){e.preventDefault();$('#full').classList.remove('on')}});
+$('#brands').addEventListener('click',e=>{const b=e.target.closest('button');if(b){brand=b.dataset.b;cat='*';render()}});
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;render()}});
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b){L=b.dataset.l;render()}});
+$('#list').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)open(c.dataset.id)});
+$('#q').addEventListener('input',e=>{q=e.target.value.trim();list()});
+addEventListener('hashchange',()=>open(location.hash.slice(1)));
+addEventListener('claude:export',e=>e.detail.setRows('#list',P.map(p=>({Marque:p.brand,Catégorie:p.cat,Référence:p.ref,Produit:p.name.fr,'المنتج':p.name.ar,Caractéristiques:p.specs.map(s=>s.fr.join(' ')).join(', '),Dimensions:p.dims?p.dims.fr:''}))));
+
+chrome();
+fetch('products.json').then(r=>r.json()).then(d=>{P=d;render();if(location.hash)open(location.hash.slice(1))}).catch(()=>{$('#count').textContent=t().err});
+}
+</script>
+</body>
+</html>
