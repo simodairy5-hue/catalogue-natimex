@@ -117,6 +117,18 @@ dialog::backdrop{background:rgb(5 10 25/.6)}
 .x{position:absolute;top:10px;inset-inline-end:10px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgb(255 255 255/.92);color:#14192a;font-size:24px;cursor:pointer}
 .msg{color:var(--mute);font-size:14px;min-height:20px;margin-top:8px}
 @media(max-width:760px){.sheet{grid-template-columns:1fr}.pic img{height:auto}}
+.fbtn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:50px;margin-top:16px;border-radius:10px;border:1.5px solid var(--blue2);background:var(--chip);color:var(--blue2);font-weight:700;cursor:pointer}
+#fd{width:min(640px,96vw)}
+.fh{position:sticky;top:0;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 22px 14px;background:var(--card);border-bottom:1px solid var(--line)}
+.fh h3{margin:0;font-size:22px;line-height:1.2}
+.fh p{margin:3px 0 0;color:var(--mute);font-size:15px}
+.fh button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--chip);font-size:24px;cursor:pointer}
+.fb{padding:4px 22px 22px}
+.fb dl{margin:0}
+.fb dl div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.4}
+.fb dt{color:var(--mute)}
+.fb dd{margin:0;font-weight:600}
+.fb>p{color:var(--mute);font-size:13px;margin:14px 0 0}
 #full{position:fixed;inset:0;z-index:50;background:#000;display:none;align-items:center;justify-content:center;cursor:zoom-out}
 #full.on{display:flex}
 #full img{max-width:100vw;max-height:100vh;width:auto;height:auto;object-fit:contain}
@@ -124,6 +136,7 @@ dialog::backdrop{background:rgb(5 10 25/.6)}
 footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);font-size:14px}
 </style>
 <dialog id="dlg" aria-label="Fiche produit"><div id="sheet"></div><div id="full" role="button" aria-label="Réduire"><img alt=""><span id="fullx"></span></div></dialog>
+<dialog id="fd" aria-labelledby="fdt"></dialog>
 <footer><div class="wrap" id="foot"></div></footer>
 
 <script>
@@ -133,8 +146,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const ORDER=['Froid','Chauffe-eau','Lavage','Cuisson','Petit électroménager','Confort'];
 const CAT={ar:{'Froid':'التبريد','Chauffe-eau':'سخانات الماء','Lavage':'الغسيل','Cuisson':'الطهي','Petit électroménager':'الأجهزة المنزلية الصغيرة','Confort':'التكييف والتدفئة','Trottinettes électriques':'السكوترات الكهربائية'}};
 const T={
- fr:{title:'Catalogue produits',all:'Tous',allc:'Toutes',q:'Rechercher une référence ou un produit',upd:'mis à jour le',count:(n,c)=>`${n} produits · ${c} catégories ·`,prod:n=>n>1?'produits':'produit',none:q=>`Aucun produit ne correspond à « ${q} ».`,dims:'Dimensions :',cpimg:'Copier la photo',cpref:'Copier la référence',cplink:'Copier le lien du produit',okimg:'Photo copiée. Collez-la dans WhatsApp.',failimg:'Copie de la photo impossible ici. Appuyez longuement sur la photo en plein écran pour la copier ou l’enregistrer.',okref:'Référence copiée :',oklink:'Lien copié. Collez-le dans WhatsApp pour envoyer ce produit.',failcp:'Copie impossible ici :',zoom:'Appuyez pour agrandir',unzoom:'Appuyez pour réduire',close:'Fermer',foot:'Catalogue REGAL & MAXWELL. Les caractéristiques proviennent des étiquettes et fiches techniques des produits.',err:'Le catalogue n’a pas pu être chargé. Rechargez la page.',search:'Rechercher',locale:'fr-FR'},
- ar:{title:'كتالوج المنتجات',all:'الكل',allc:'الكل',q:'ابحث عن مرجع أو منتج',upd:'آخر تحديث:',count:(n,c)=>`${n} منتجات · ${c} فئات ·`,prod:n=>n>1?'منتجات':'منتج',none:q=>`لا يوجد منتج يطابق «${q}».`,dims:'الأبعاد:',cpimg:'نسخ الصورة',cpref:'نسخ المرجع',cplink:'نسخ رابط المنتج',okimg:'تم نسخ الصورة. الصقها في واتساب.',failimg:'تعذر نسخ الصورة هنا. اضغط مطولاً على الصورة في وضع ملء الشاشة لنسخها أو حفظها.',okref:'تم نسخ المرجع:',oklink:'تم نسخ الرابط. الصقه في واتساب لإرسال هذا المنتج.',failcp:'تعذر النسخ هنا:',zoom:'اضغط للتكبير',unzoom:'اضغط للتصغير',close:'إغلاق',foot:'كتالوج REGAL و MAXWELL. المواصفات مأخوذة من ملصقات المنتجات وبطاقاتها التقنية.',err:'تعذر تحميل الكتالوج. أعد تحميل الصفحة.',search:'بحث',locale:'ar-MA'}
+ fr:{title:'Catalogue produits',all:'Tous',allc:'Toutes',q:'Rechercher une référence ou un produit',upd:'mis à jour le',count:(n,c)=>`${n} produits · ${c} catégories ·`,prod:n=>n>1?'produits':'produit',none:q=>`Aucun produit ne correspond à « ${q} ».`,dims:'Dimensions :',fiche:'Fiche technique',cpimg:'Copier la photo',cpref:'Copier la référence',cplink:'Copier le lien du produit',okimg:'Photo copiée. Collez-la dans WhatsApp.',failimg:'Copie de la photo impossible ici. Appuyez longuement sur la photo en plein écran pour la copier ou l’enregistrer.',okref:'Référence copiée :',oklink:'Lien copié. Collez-le dans WhatsApp pour envoyer ce produit.',failcp:'Copie impossible ici :',zoom:'Appuyez pour agrandir',unzoom:'Appuyez pour réduire',close:'Fermer',foot:'Catalogue REGAL & MAXWELL. Les caractéristiques proviennent des étiquettes et fiches techniques des produits.',err:'Le catalogue n’a pas pu être chargé. Rechargez la page.',search:'Rechercher',locale:'fr-FR'},
+ ar:{title:'كتالوج المنتجات',all:'الكل',allc:'الكل',q:'ابحث عن مرجع أو منتج',upd:'آخر تحديث:',count:(n,c)=>`${n} منتجات · ${c} فئات ·`,prod:n=>n>1?'منتجات':'منتج',none:q=>`لا يوجد منتج يطابق «${q}».`,dims:'الأبعاد:',fiche:'البطاقة التقنية',cpimg:'نسخ الصورة',cpref:'نسخ المرجع',cplink:'نسخ رابط المنتج',okimg:'تم نسخ الصورة. الصقها في واتساب.',failimg:'تعذر نسخ الصورة هنا. اضغط مطولاً على الصورة في وضع ملء الشاشة لنسخها أو حفظها.',okref:'تم نسخ المرجع:',oklink:'تم نسخ الرابط. الصقه في واتساب لإرسال هذا المنتج.',failcp:'تعذر النسخ هنا:',zoom:'اضغط للتكبير',unzoom:'اضغط للتصغير',close:'إغلاق',foot:'كتالوج REGAL و MAXWELL. المواصفات مأخوذة من ملصقات المنتجات وبطاقاتها التقنية.',err:'تعذر تحميل الكتالوج. أعد تحميل الصفحة.',search:'بحث',locale:'ar-MA'}
 };
 let P=[],brand='*',cat='*',q='',L='fr',cur=null;
 try{const s=JSON.parse(localStorage.getItem('cat-f')||'{}');brand=s.b||brand;cat=s.c||cat;L=s.l==='ar'?'ar':'fr'}catch(e){}
@@ -172,9 +185,10 @@ function render(){chrome();chips();list();if(cur&&$('#dlg').open)sheet(cur);save
 
 function sheet(id){
   const p=P.find(x=>x.id===id);if(!p)return false;cur=id;
-  $('#sheet').innerHTML=`<button class="x" id="close" aria-label="${t().close}">×</button><div class="sheet"><div class="pic" id="pic" role="button" aria-label="${t().zoom}"><img src="img/${esc(p.id)}.jpg" alt="${esc(p.brand+' '+p.ref)}"><span class="hint">${t().zoom}</span></div><div class="info"><span class="tag">${esc(p.brand)} · ${esc(cn(p.cat))}</span><h3 dir="ltr" style="text-align:start">${esc(p.ref)}</h3><div>${esc(p.name[L])}</div><div class="specs">${p.specs.map(s=>`<div><b>${esc(s[L][0])}</b><span>${esc(s[L][1])}</span></div>`).join('')}</div>${p.dims?`<div class="dims">${t().dims} ${esc(p.dims[L])}</div>`:''}${p.note?`<div class="note">${esc(p.note[L])}</div>`:''}<div class="acts"><button class="p" id="cpimg">${t().cpimg}</button><button id="cpref">${t().cpref}</button><button id="cplink">${t().cplink}</button></div><div class="msg" id="msg"></div></div></div>`;
+  $('#sheet').innerHTML=`<button class="x" id="close" aria-label="${t().close}">×</button><div class="sheet"><div class="pic" id="pic" role="button" aria-label="${t().zoom}"><img src="img/${esc(p.id)}.jpg" alt="${esc(p.brand+' '+p.ref)}"><span class="hint">${t().zoom}</span></div><div class="info"><span class="tag">${esc(p.brand)} · ${esc(cn(p.cat))}</span><h3 dir="ltr" style="text-align:start">${esc(p.ref)}</h3><div>${esc(p.name[L])}</div><div class="specs">${p.specs.map(s=>`<div><b>${esc(s[L][0])}</b><span>${esc(s[L][1])}</span></div>`).join('')}</div>${p.dims?`<div class="dims">${t().dims} ${esc(p.dims[L])}</div>`:''}${p.note?`<div class="note">${esc(p.note[L])}</div>`:''}${p.fiche?`<button class="fbtn" id="fbtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>${t().fiche}</button>`:''}<div class="acts"><button class="p" id="cpimg">${t().cpimg}</button><button id="cpref">${t().cpref}</button><button id="cplink">${t().cplink}</button></div><div class="msg" id="msg"></div></div></div>`;
   const say=m=>$('#msg').textContent=m;
   const copy=(txt,ok)=>navigator.clipboard.writeText(txt).then(()=>say(ok),()=>say(t().failcp+' '+txt));
+  if(p.fiche)$('#fbtn').onclick=()=>fiche(p);
   $('#close').onclick=()=>$('#dlg').close();
   $('#pic').onclick=()=>{const f=$('#full');f.querySelector('img').src=`img/${p.id}.jpg`;$('#fullx').textContent=t().unzoom;f.classList.add('on')};
   $('#cpref').onclick=()=>copy(p.ref,t().okref+' '+p.ref);
@@ -187,7 +201,15 @@ function sheet(id){
   };
   return true;
 }
+function fiche(p){
+  const d=$('#fd');
+  d.innerHTML=`<div class="fh"><div><h3 id="fdt">${t().fiche}</h3><p><bdi>${esc(p.brand+' '+p.ref)}</bdi> · ${esc(p.name[L])}</p></div><button aria-label="${t().close}">×</button></div><div class="fb"><dl>${p.fiche.map(f=>`<div><dt>${esc(f[L][0])}</dt><dd>${esc(f[L][1])}</dd></div>`).join('')}</dl>${p.ficheNote?`<p>${esc(p.ficheNote[L])}</p>`:''}</div>`;
+  d.querySelector('button').onclick=()=>d.close();
+  d.showModal();d.scrollTop=0;
+}
+$('#fd').addEventListener('click',e=>{if(e.target.id==='fd')e.target.close()});
 function open(id){
+  if($('#fd').open)$('#fd').close();
   if(!sheet(id))return;
   const d=$('#dlg');if(!d.open)d.showModal();
   if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
