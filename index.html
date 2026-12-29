@@ -117,7 +117,8 @@ dialog::backdrop{background:rgb(5 10 25/.6)}
 .x{position:absolute;top:10px;inset-inline-end:10px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgb(255 255 255/.92);color:#14192a;font-size:24px;cursor:pointer}
 .msg{color:var(--mute);font-size:14px;min-height:20px;margin-top:8px}
 @media(max-width:760px){.sheet{grid-template-columns:1fr}.pic img{height:auto}}
-.fbtn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:50px;margin-top:16px;border-radius:10px;border:1.5px solid var(--blue2);background:var(--chip);color:var(--blue2);font-weight:700;cursor:pointer}
+.fbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.fbtn{display:flex;align-items:center;justify-content:center;gap:9px;flex:1 1 180px;min-height:50px;padding:0 12px;text-decoration:none;border-radius:10px;border:1.5px solid var(--blue2);background:var(--chip);color:var(--blue2);font-weight:700;cursor:pointer}
 #fd{width:min(640px,96vw)}
 .fh{position:sticky;top:0;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 22px 14px;background:var(--card);border-bottom:1px solid var(--line)}
 .fh h3{margin:0;font-size:22px;line-height:1.2}
@@ -186,7 +187,7 @@ function render(){chrome();chips();list();if(cur&&$('#dlg').open)sheet(cur);save
 
 function sheet(id){
   const p=P.find(x=>x.id===id);if(!p)return false;cur=id;
-  $('#sheet').innerHTML=`<button class="x" id="close" aria-label="${t().close}">×</button><div class="sheet"><div class="pic" id="pic" role="button" aria-label="${t().zoom}"><img src="img/${esc(p.id)}.jpg" alt="${esc(p.brand+' '+p.ref)}"><span class="hint">${t().zoom}</span></div><div class="info"><span class="tag">${esc(p.brand)} · ${esc(cn(p.cat))}</span><h3 dir="ltr" style="text-align:start">${esc(p.ref)}</h3><div>${esc(p.name[L])}</div><div class="specs">${p.specs.map(s=>`<div><b>${esc(s[L][0])}</b><span>${esc(s[L][1])}</span></div>`).join('')}</div>${p.dims?`<div class="dims">${t().dims} ${esc(p.dims[L])}</div>`:''}${p.note?`<div class="note">${esc(p.note[L])}</div>`:''}${p.fiche?`<button class="fbtn" id="fbtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>${t().fiche}</button>`:''}<div class="acts"><button class="p" id="cpimg">${t().cpimg}</button><button id="cpref">${t().cpref}</button><button id="cplink">${t().cplink}</button></div><div class="msg" id="msg"></div></div></div>`;
+  $('#sheet').innerHTML=`<button class="x" id="close" aria-label="${t().close}">×</button><div class="sheet"><div class="pic" id="pic" role="button" aria-label="${t().zoom}"><img src="img/${esc(p.id)}.jpg" alt="${esc(p.brand+' '+p.ref)}"><span class="hint">${t().zoom}</span></div><div class="info"><span class="tag">${esc(p.brand)} · ${esc(cn(p.cat))}</span><h3 dir="ltr" style="text-align:start">${esc(p.ref)}</h3><div>${esc(p.name[L])}</div><div class="specs">${p.specs.map(s=>`<div><b>${esc(s[L][0])}</b><span>${esc(s[L][1])}</span></div>`).join('')}</div>${p.dims?`<div class="dims">${t().dims} ${esc(p.dims[L])}</div>`:''}${p.note?`<div class="note">${esc(p.note[L])}</div>`:''}${p.fiche?`<div class="fbs"><button class="fbtn" id="fbtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>${t().fiche}</button>${p.pdf?`<a class="fbtn" id="fpdf" href="${esc(p.pdf[L])}" download><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>${t().pdf}</a>`:''}</div>`:''}<div class="acts"><button class="p" id="cpimg">${t().cpimg}</button><button id="cpref">${t().cpref}</button><button id="cplink">${t().cplink}</button></div><div class="msg" id="msg"></div></div></div>`;
   const say=m=>$('#msg').textContent=m;
   const copy=(txt,ok)=>navigator.clipboard.writeText(txt).then(()=>say(ok),()=>say(t().failcp+' '+txt));
   if(p.fiche)$('#fbtn').onclick=()=>fiche(p);
@@ -228,7 +229,7 @@ addEventListener('hashchange',()=>open(location.hash.slice(1)));
 addEventListener('claude:export',e=>e.detail.setRows('#list',P.map(p=>({Marque:p.brand,Catégorie:p.cat,Référence:p.ref,Produit:p.name.fr,'المنتج':p.name.ar,Caractéristiques:p.specs.map(s=>s.fr.join(' ')).join(', '),Dimensions:p.dims?p.dims.fr:''}))));
 
 chrome();
-fetch('products.json').then(r=>r.json()).then(d=>{P=d;render();if(location.hash)open(location.hash.slice(1))}).catch(()=>{$('#count').textContent=t().err});
+fetch('products.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{P=d;render();if(location.hash)open(location.hash.slice(1))}).catch(()=>{$('#count').textContent=t().err});
 }
 </script>
 </body>
