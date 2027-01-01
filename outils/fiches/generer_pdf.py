@@ -11,6 +11,9 @@ MOIS={'fr':['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','
 T={'fr':dict(f='Fiche technique',ref='Réf.',c='Caractéristiques techniques',b='Marque',m='Modèle',imp='Importé par NATIMEX S.A.R.L',ad='7, Rue Oussama Ibnou Zaid (V.N) · B.P. 787 · Fès',tel='Tél.',w='Caractéristiques susceptibles d’évoluer sans préavis.'),
 'ar':dict(f='البطاقة التقنية',ref='المرجع:',c='المواصفات التقنية',b='العلامة',m='الموديل',imp='مستوردة من طرف شركة ناتيمكس',ad='7 زنقة أسامة بن زيد · ص.ب. 787 · فاس',tel='الهاتف:',w='المواصفات قابلة للتغيير دون إشعار مسبق.')}
 P={p['id']:p for p in json.loads((R/'products.json').read_text(encoding='utf-8'))}
+def logo(p):
+    l=D/f"logo_{p['brand'].lower()}.png"
+    return l if l.exists() else D/'logo_regal.png'
 def page(p,L):
     t=T[L];y,m,_=p['added'].split('-');ph=D/f"{p['id']}.jpg"
     if not ph.exists():ph=R/'img'/f"{p['id']}.jpg"
@@ -31,7 +34,7 @@ h2{{font-size:14px;font-weight:800;margin:22px 0 8px;color:#024a9b;{'text-transf
 .c{{border:1px solid #c9d2d9}}.c td,.c th{{padding:{'4px' if L=='fr' else '3.2px'} 12px;border-bottom:1px solid #dfe5ea;font-size:13.5px}}.c th{{width:34%}}.c tr:nth-child(odd){{background:#f4f7fa}}
 .note{{font-size:11.5px;color:#566673;margin:10px 0 0;line-height:1.45}}
 footer{{margin-top:auto;border-top:1px solid #c9d2d9;padding-top:10px;display:flex;justify-content:space-between;gap:24px;font-size:12px;color:#566673;line-height:1.5}}footer b{{color:#1f272d}}footer div:last-child{{text-align:end}}</style>
-<div class=p><header><img src="{(D/'logo_regal.png').as_uri()}"><div><b>{E(t['f'])}</b>{t['ref']} <bdi>{E(p['ref'])}</bdi> · {MOIS[L][int(m)-1]} {y}</div></header>
+<div class=p><header><img src="{logo(p).as_uri()}"><div><b>{E(t['f'])}</b>{t['ref']} <bdi>{E(p['ref'])}</bdi> · {MOIS[L][int(m)-1]} {y}</div></header>
 <h1>{E(p['name'][L])} <span><bdi>{E(p['ref'])}</bdi></span></h1>
 <div class=top><img src="{ph.as_uri()}"><table class=id>{''.join(row(*i) for i in ident)}</table></div>
 <h2>{t['c']}</h2><table class=c>{''.join(row(*f[L]) for f in p['fiche'])}</table>{note}
@@ -39,7 +42,7 @@ footer{{margin-top:auto;border-top:1px solid #c9d2d9;padding-top:10px;display:fl
 def make(a):
     p,L=a;(R/'pdf').mkdir(exist_ok=True);src=page(p,L);ph=D/f"{p['id']}.jpg"
     if not ph.exists():ph=R/'img'/f"{p['id']}.jpg"
-    v=hashlib.sha1(src.replace(R.as_uri(),'').encode()+ph.read_bytes()+(D/'logo_regal.png').read_bytes()).hexdigest()[:8];out=R/'pdf'/f"Fiche-technique-{p['brand']}-{p['ref'].replace(' ','')}{'-AR' if L=='ar' else ''}.pdf"
+    v=hashlib.sha1(src.replace(R.as_uri(),'').encode()+ph.read_bytes()+logo(p).read_bytes()).hexdigest()[:8];out=R/'pdf'/f"Fiche-technique-{p['brand']}-{p['ref'].replace(' ','')}{'-AR' if L=='ar' else ''}.pdf"
     url=f"pdf/{out.name}?v={v}"
     if out.exists() and p.get('pdf',{}).get(L)==url:return p['id'],L,url,False
     with tempfile.TemporaryDirectory() as d:
